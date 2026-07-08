@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Placeholder Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #4096ee;
+        text-align: center;
+      }
+      .instructions {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .image-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .image-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .image-item h3 {
+        color: #2c6bb8;
+        margin-top: 0;
+        font-size: 14px;
+      }
+      .image-item p {
+        color: #666;
+        font-size: 12px;
+        margin: 5px 0;
+      }
+      .placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #4096ee, #6bb0f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        padding: 10px;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .status {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+      }
+      .status.complete {
+        background: #2ecc71;
+        color: white;
+      }
+      .status.needed {
+        background: #ff8c42;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🖼️ School Website Image Guide</h1>
+
+      <div class="instructions">
+        <h2>📋 Instructions for Adding Images</h2>
+        <p>
+          <strong>Total Images Needed:</strong> 35+ high-quality school photos
+        </p>
+        <p><strong>Image Sources:</strong></p>
+        <ul>
+          <li>Use your actual school photos</li>
+          <li>
+            Free stock photo sites:
+            <a href="https://unsplash.com" target="_blank">Unsplash</a>,
+            <a href="https://pexels.com" target="_blank">Pexels</a>
+          </li>
+          <li>
+            Search terms: "school campus", "students learning", "classroom",
+            "science lab", etc.
+          </li>
+        </ul>
+        <p>
+          <strong>Somalia Flag Integration:</strong> Include the Somalia flag
+          (blue with white star) in campus and event photos
+        </p>
+        <p><strong>Image Specifications:</strong></p>
+        <ul>
+          <li>Format: JPG or PNG</li>
+          <li>Hero/Large images: 1920x1080px minimum</li>
+          <li>Card images: 800x600px minimum</li>
+          <li>Staff photos: 600x600px (square)</li>
+          <li>Optimize for web (compress to reduce file size)</li>
+        </ul>
+      </div>
+
+      <h2>📸 Required Images</h2>
+      <div class="image-list">
+        <!-- Brand & Hero -->
+        <div class="image-item">
+          <h3>flag-icon.png <span class="status complete">✓ INCLUDED</span></h3>
+          <p><strong>Size:</strong> 200x200px</p>
+          <p>
+            <strong>Description:</strong> Somalia flag icon (blue field with
+            white star)
+          </p>
+          <div class="placeholder">Somalia Flag Icon<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            hero-campus.jpg <span class="status complete">✓ INCLUDED</span>
+          </h3>
+          <p><strong>Size:</strong> 1920x1080px</p>
+          <p>
+            <strong>Description:</strong> Main campus building with Somalia flag
+            on flagpole
+          </p>
+          <div class="placeholder">Campus Hero Image<br />✓ Generated</div>
+        </div>
+
+        <!-- About & Departments -->
+        <div class="image-item">
+          <h3>
+            about-school.jpg <span class="status complete">✓ INCLUDED</span>
+          </h3>
+          <p><strong>Size:</strong> 1200x800px</p>
+          <p>
+            <strong>Description:</strong> Students learning in modern classroom
+          </p>
+          <div class="placeholder">Classroom Learning<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            dept-science.jpg <span class="status complete">✓ INCLUDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Science laboratory with students</p>
+          <div class="placeholder">Science Lab<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            dept-languages.jpg <span class="status complete">✓ INCLUDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Language classroom</p>
+          <div class="placeholder">Language Class<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>dept-math.jpg <span class="status complete">✓ INCLUDED</span></h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Mathematics classroom</p>
+          <div class="placeholder">Math Class<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>dept-arts.jpg <span class="status complete">✓ INCLUDED</span></h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Art studio with students</p>
+          <div class="placeholder">Art Studio<br />✓ Generated</div>
+        </div>
+
+        <div class="image-item">
+          <h3>dept-sports.jpg <span class="status needed">⚠ NEEDED</span></h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Sports field or gymnasium</p>
+          <div class="placeholder">Sports Facilities<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>dept-social.jpg <span class="status needed">⚠ NEEDED</span></h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Social studies classroom</p>
+          <div class="placeholder">Social Studies<br />Add Your Photo</div>
+        </div>
+
+        <!-- Staff Photos -->
+        <div class="image-item">
+          <h3>
+            staff-principal.jpg <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 600x600px</p>
+          <p><strong>Description:</strong> School principal portrait</p>
+          <div class="placeholder">Principal Photo<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>staff-vice.jpg <span class="status needed">⚠ NEEDED</span></h3>
+          <p><strong>Size:</strong> 600x600px</p>
+          <p><strong>Description:</strong> Vice principal portrait</p>
+          <div class="placeholder">Vice Principal<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            staff-academic.jpg <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 600x600px</p>
+          <p><strong>Description:</strong> Academic director portrait</p>
+          <div class="placeholder">Academic Director<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            staff-counselor.jpg <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 600x600px</p>
+          <p><strong>Description:</strong> Student counselor portrait</p>
+          <div class="placeholder">Counselor Photo<br />Add Your Photo</div>
+        </div>
+
+        <!-- News -->
+        <div class="image-item">
+          <h3>
+            news-graduation.jpg <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Graduation ceremony</p>
+          <div class="placeholder">Graduation<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            news-science-fair.jpg <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Science fair event</p>
+          <div class="placeholder">Science Fair<br />Add Your Photo</div>
+        </div>
+
+        <div class="image-item">
+          <h3>news-sports.jpg <span class="status needed">⚠ NEEDED</span></h3>
+          <p><strong>Size:</strong> 800x600px</p>
+          <p><strong>Description:</strong> Sports championship</p>
+          <div class="placeholder">Sports Event<br />Add Your Photo</div>
+        </div>
+
+        <!-- Gallery Images -->
+        <div class="image-item">
+          <h3>
+            gallery-campus-1.jpg to 4
+            <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px each</p>
+          <p><strong>Description:</strong> 4 campus building photos</p>
+          <div class="placeholder">Campus Photos (4)<br />Add Your Photos</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            gallery-classroom-1.jpg to 4
+            <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px each</p>
+          <p><strong>Description:</strong> 4 classroom scenes</p>
+          <div class="placeholder">
+            Classroom Photos (4)<br />Add Your Photos
+          </div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            gallery-event-1.jpg to 4 <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px each</p>
+          <p><strong>Description:</strong> 4 school event photos</p>
+          <div class="placeholder">Event Photos (4)<br />Add Your Photos</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            gallery-sports-1.jpg to 3
+            <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px each</p>
+          <p><strong>Description:</strong> 3 sports activity photos</p>
+          <div class="placeholder">Sports Photos (3)<br />Add Your Photos</div>
+        </div>
+
+        <div class="image-item">
+          <h3>
+            gallery-activity-1.jpg to 5
+            <span class="status needed">⚠ NEEDED</span>
+          </h3>
+          <p><strong>Size:</strong> 800x600px each</p>
+          <p><strong>Description:</strong> 5 student activity photos</p>
+          <div class="placeholder">
+            Activity Photos (5)<br />Add Your Photos
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="image-item">
+          <h3>campus-map.jpg <span class="status needed">⚠ NEEDED</span></h3>
+          <p><strong>Size:</strong> 1200x800px</p>
+          <p>
+            <strong>Description:</strong> School location map or aerial view
+          </p>
+          <div class="placeholder">Campus Map<br />Add Your Photo</div>
+        </div>
+      </div>
+
+      <div class="instructions" style="margin-top: 30px">
+        <h2>✅ Next Steps</h2>
+        <ol>
+          <li>
+            <strong>Collect Photos:</strong> Gather all required images from
+            your school or stock photo sites
+          </li>
+          <li>
+            <strong>Rename Files:</strong> Use exact filenames as listed above
+          </li>
+          <li>
+            <strong>Resize Images:</strong> Match the recommended dimensions
+          </li>
+          <li>
+            <strong>Optimize:</strong> Compress images using tools like TinyPNG
+            or Squoosh
+          </li>
+          <li>
+            <strong>Add to Assets:</strong> Place all images in the
+            <code>assets/</code> folder
+          </li>
+          <li>
+            <strong>Test Website:</strong> Open index.html in browser to verify
+          </li>
+        </ol>
+        <p>
+          <strong>Current Status:</strong> 8 of 35+ images generated. Add
+          remaining images to complete the website.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

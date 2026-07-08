@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate Placeholder Images</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #4096ee;
+        text-align: center;
+      }
+      button {
+        background: #4096ee;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: block;
+        margin: 20px auto;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #2c6bb8;
+      }
+      .status {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f4fd;
+        border-left: 4px solid #4096ee;
+        border-radius: 4px;
+        display: none;
+      }
+      .status.show {
+        display: block;
+      }
+      .progress {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #2c6bb8;
+      }
+      canvas {
+        display: none;
+      }
+      .instructions {
+        background: #fff9e6;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        border-left: 4px solid #d4af37;
+      }
+      .instructions h3 {
+        margin-top: 0;
+        color: #d4af37;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🖼️ Placeholder Image Generator</h1>
+
+      <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+          <li>Click the "Generate All Images" button below</li>
+          <li>
+            Each image will download automatically to your Downloads folder
+          </li>
+          <li>Move all downloaded images to the <code>assets/</code> folder</li>
+          <li>Replace with real school photos when available</li>
+        </ol>
+      </div>
+
+      <button onclick="generateAllImages()">
+        Generate All Placeholder Images (30 files)
+      </button>
+
+      <div id="status" class="status">
+        <div class="progress" id="progress">Ready to generate...</div>
+      </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+      const images = [
+        {
+          name: "dept-sports.jpg",
+          text: "Sports & PE",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "dept-social.jpg",
+          text: "Social Studies",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "staff-principal.jpg",
+          text: "Principal",
+          width: 600,
+          height: 600,
+        },
+        {
+          name: "staff-vice.jpg",
+          text: "Vice Principal",
+          width: 600,
+          height: 600,
+        },
+        {
+          name: "staff-academic.jpg",
+          text: "Academic Director",
+          width: 600,
+          height: 600,
+        },
+        {
+          name: "staff-counselor.jpg",
+          text: "Counselor",
+          width: 600,
+          height: 600,
+        },
+        {
+          name: "news-graduation.jpg",
+          text: "Graduation 2024",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "news-science-fair.jpg",
+          text: "Science Fair",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "news-sports.jpg",
+          text: "Sports Day",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "campus-map.jpg",
+          text: "Campus Map",
+          width: 1200,
+          height: 800,
+        },
+        {
+          name: "gallery-campus-1.jpg",
+          text: "Campus Building",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-campus-2.jpg",
+          text: "School Entrance",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-campus-3.jpg",
+          text: "Courtyard",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-campus-4.jpg",
+          text: "Library",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-classroom-1.jpg",
+          text: "Classroom",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-classroom-2.jpg",
+          text: "Science Lab",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-classroom-3.jpg",
+          text: "Computer Lab",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-classroom-4.jpg",
+          text: "Study Group",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-event-1.jpg",
+          text: "National Day",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-event-2.jpg",
+          text: "Graduation",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-event-3.jpg",
+          text: "Cultural Festival",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-event-4.jpg",
+          text: "Science Fair",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-sports-1.jpg",
+          text: "Football",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-sports-2.jpg",
+          text: "Basketball",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-sports-3.jpg",
+          text: "Athletics",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-activity-1.jpg",
+          text: "Art Class",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-activity-2.jpg",
+          text: "Music",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-activity-3.jpg",
+          text: "Library Time",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-activity-4.jpg",
+          text: "Community Service",
+          width: 800,
+          height: 600,
+        },
+        {
+          name: "gallery-activity-5.jpg",
+          text: "Drama Club",
+          width: 800,
+          height: 600,
+        },
+      ];
+
+      function createPlaceholderImage(text, width, height) {
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        // Create gradient background
+        const gradient = ctx.createLinearGradient(0, 0, width, height);
+        gradient.addColorStop(0, "#4096EE");
+        gradient.addColorStop(1, "#6BB0F5");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        // Add text
+        ctx.fillStyle = "white";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        // Main text
+        ctx.font = "bold 48px Arial";
+        ctx.fillText(text, width / 2, height / 2 - 20);
+
+        // Subtitle
+        ctx.font = "24px Arial";
+        ctx.globalAlpha = 0.9;
+        ctx.fillText(
+          "Excellence International School",
+          width / 2,
+          height / 2 + 30
+        );
+
+        return canvas.toDataURL("image/jpeg", 0.9);
+      }
+
+      function downloadImage(dataUrl, filename) {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      async function generateAllImages() {
+        const statusDiv = document.getElementById("status");
+        const progressDiv = document.getElementById("progress");
+
+        statusDiv.classList.add("show");
+
+        for (let i = 0; i < images.length; i++) {
+          const img = images[i];
+          progressDiv.textContent = `Generating ${i + 1} of ${images.length}: ${
+            img.name
+          }`;
+
+          const dataUrl = createPlaceholderImage(
+            img.text,
+            img.width,
+            img.height
+          );
+          downloadImage(dataUrl, img.name);
+
+          // Small delay between downloads
+          await new Promise((resolve) => setTimeout(resolve, 300));
+        }
+
+        progressDiv.innerHTML = `<strong>✓ Complete!</strong> Generated ${images.length} images.<br>
+                                     Check your Downloads folder and move them to the assets/ folder.`;
+      }
+    </script>
+  </body>
+</html>
